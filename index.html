@@ -395,7 +395,7 @@
 
     // Lector de hojas de Google Sheets en tiempo real
     async function fetchSheet(sheetName) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+      const url = `https://docs.google.com/spreadsheets/d/${1Y-4tYBA7oE5OfqB13EvkPFENqxwXC_EjM4P46qXY98g}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
       const res = await fetch(url);
       const text = await res.text();
       const json = JSON.parse(text.substring(47).slice(0, -2));
