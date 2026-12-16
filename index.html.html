@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRUWEL | Productos Personalizados y Corporativos</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #111827;
+      --accent: #16a34a;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Copperplate Gothic Bold", "Copperplate", serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cart-trigger {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Filtros y Buscador */
+    .controls {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .categories {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.3rem;
+    }
+
+    .cat-pill {
+      padding: 0.4rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-pill.active {
+      background: #e5e7eb;
+      font-weight: 700;
+      border-color: #9ca3af;
+    }
+
+    /* Grid de Productos */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.4rem;
+    }
+
+    .card-cat {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .add-btn {
+      margin-top: 0.75rem;
+      width: 100%;
+      padding: 0.65rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .add-btn:hover { opacity: 0.9; }
+
+    /* Modal Carrito y Admin */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      height: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 0.5rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .wpp-btn {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Admin Panel */
+    .admin-modal {
+      max-width: 650px;
+      margin: auto;
+      height: auto;
+      max-height: 90vh;
+      border-radius: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label { font-size: 0.85rem; font-weight: 600; }
+    .form-group input, .form-group select {
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .admin-link {
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">BRUWEL</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="setSection('BRUWEL', this)">BRUWEL</button>
+      <button class="tab-btn" onclick="setSection('BRUWEL Empresas', this)">BRUWEL Empresas</button>
+    </div>
+    <button class="cart-trigger" onclick="toggleCart(true)">
+      Carrito (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <section class="controls">
+    <input type="text" id="search" class="search-input" placeholder="Buscar producto..." oninput="renderCatalog()" />
+    <div class="categories" id="category-filters"></div>
+  </section>
+
+  <main class="catalog" id="catalog-grid"></main>
+
+  <footer>
+    BRUWEL &copy; 2026 - Personalización y Merchandising Corporativo.
+    <span class="admin-link" onclick="openAdminAuth()">Administrar</span>
+  </footer>
+
+  <!-- Carrito Lateral -->
+  <div class="modal-backdrop" id="cart-modal" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Tu Pedido</h3>
+        <button class="close-btn" onclick="toggleCart(false)">&times;</button>
+      </div>
+      <div id="cart-items" style="flex:1; overflow-y:auto;"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem;">
+          <span>Total estimado:</span>
+          <span id="cart-total">$0</span>
+        </div>
+        <button class="wpp-btn" onclick="sendWhatsApp()">Enviar pedido a WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Administrador -->
+  <div class="modal-backdrop" id="admin-modal" onclick="if(event.target===this) closeAdmin()">
+    <div class="drawer admin-modal">
+      <div class="drawer-header">
+        <h3>Panel Administrador BRUWEL</h3>
+        <button class="close-btn" onclick="closeAdmin()">&times;</button>
+      </div>
+
+      <div style="background:#f3f4f6; padding:0.8rem; border-radius:8px; font-size:0.82rem; margin-bottom:1rem;">
+        <strong>Importante para GitHub:</strong> Sube primero tus fotos a la carpeta <code>img/</code> en GitHub (ej. <code>img/camiseta1.jpg</code>) y escribe esa misma ruta aquí. Cuando termines de agregar productos, presiona <strong>Descargar index.html</strong> y súbelo a tu repositorio para guardar los cambios.
+      </div>
+
+      <form onsubmit="addProduct(event)">
+        <div class="form-group">
+          <label>Nombre del Producto</label>
+          <input type="text" id="p-name" required placeholder="Ej. Mug Personalizado 11 oz" />
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.8rem;">
+          <div class="form-group">
+            <label>Precio (COP)</label>
+            <input type="number" id="p-price" required placeholder="Ej. 25000" />
+          </div>
+          <div class="form-group">
+            <label>Sección</label>
+            <select id="p-section" onchange="updateAdminCategories()">
+              <option value="BRUWEL">BRUWEL</option>
+              <option value="BRUWEL Empresas">BRUWEL Empresas</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.8rem;">
+          <div class="form-group">
+            <label>Categoría</label>
+            <input type="text" id="p-category" list="cat-suggestions" required placeholder="Ej. Mugs y Termos" />
+            <datalist id="cat-suggestions">
+              <option value="Mugs y Termos">
+              <option value="Camisetas y Textil">
+              <option value="Gaming y Mouse Pads">
+              <option value="Cuadros y Decoración">
+              <option value="Carnés PVC y Portacarnés">
+              <option value="Dotación Empresarial">
+              <option value="Regalos Corporativos">
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label>Ruta de la imagen (en GitHub)</label>
+            <input type="text" id="p-image" required placeholder="Ej. img/mug.jpg" />
+          </div>
+        </div>
+        <button type="submit" class="add-btn" style="margin-top:0.2rem;">+ Agregar Producto</button>
+      </form>
+
+      <h4 style="margin-top:1.5rem; margin-bottom:0.5rem;">Productos Actuales (<span id="admin-count">0</span>)</h4>
+      <div id="admin-product-list" style="max-height:200px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; padding:0.5rem;"></div>
+
+      <button class="wpp-btn" style="background:#111827;" onclick="exportHTML()">Descargar index.html actualizado</button>
+    </div>
+  </div>
+
+  <!-- DATOS DEL CATÁLOGO (Se actualizan automáticamente al exportar) -->
+  <script id="catalog-data" type="application/json">
+[
+  {
+    "id": 1,
+    "name": "Mug Personalizado 11 oz",
+    "price": 22000,
+    "section": "BRUWEL",
+    "category": "Mugs y Termos",
+    "image": "https://placehold.co/500x500/f8f9fa/111827?text=Mug+11+oz"
+  },
+  {
+    "id": 2,
+    "name": "Camiseta Estampada Personalizada",
+    "price": 45000,
+    "section": "BRUWEL",
+    "category": "Camisetas y Textil",
+    "image": "https://placehold.co/500x500/f8f9fa/111827?text=Camiseta+BRUWEL"
+  },
+  {
+    "id": 3,
+    "name": "Mouse Pad Gamer XL Personalizado",
+    "price": 35000,
+    "section": "BRUWEL",
+    "category": "Gaming y Mouse Pads",
+    "image": "https://placehold.co/500x500/f8f9fa/111827?text=Mouse+Pad+XL"
+  },
+  {
+    "id": 4,
+    "name": "Carné Corporativo PVC + Cinta",
+    "price": 15000,
+    "section": "BRUWEL Empresas",
+    "category": "Carnés PVC y Portacarnés",
+    "image": "https://placehold.co/500x500/f8f9fa/111827?text=Carne+PVC"
+  }
+]
+  </script>
+
+  <script>
+    // CONFIGURACIÓN DE WHATSAPP (Cambia este número por el tuyo con indicativo 57)
+    const WHATSAPP_NUMBER = "573000000000";
+
+    let products = JSON.parse(document.getElementById("catalog-data").textContent.trim());
+    let currentSection = "BRUWEL";
+    let currentCategory = "Todas";
+    let cart = [];
+
+    const formatCOP = (val) => "$" + Number(val).toLocaleString("es-CO");
+
+    function setSection(section, btn) {
+      currentSection = section;
+      currentCategory = "Todas";
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCategories();
+      renderCatalog();
+    }
+
+    function renderCategories() {
+      const sectionProducts = products.filter(p => p.section === currentSection);
+      const cats = ["Todas", ...new Set(sectionProducts.map(p => p.category))];
+      const container = document.getElementById("category-filters");
+      container.innerHTML = cats.map(c => `
+        <button class="cat-pill ${c === currentCategory ? 'active' : ''}" onclick="setCategory('${c}')">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById("search").value.toLowerCase();
+      const grid = document.getElementById("catalog-grid");
+
+      const filtered = products.filter(p => {
+        const matchSec = p.section === currentSection;
+        const matchCat = currentCategory === "Todas" || p.category === currentCategory;
+        const matchText = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchSec && matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:3rem 0;">No hay productos en esta categoría todavía.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/500x500/f8f9fa/6b7280?text=Sin+Imagen'" />
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${p.category}</span>
+            <h3 class="card-title">${p.name}</h3>
+            <div class="card-price">${formatCOP(p.price)}</div>
+            <button class="add-btn" onclick="addToCart(${p.id})">Agregar al pedido</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = formatCOP(total);
+
+      const list = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:2rem;">Tu carrito está vacío.</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">${item.name}</div>
+            <div style="color:var(--muted); font-size:0.8rem;">${formatCOP(item.price)} c/u</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cart-modal").classList.toggle("open", open);
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) return alert("Agrega al menos un producto al pedido.");
+      let msg = "Hola BRUWEL, quiero hacer el siguiente pedido:\n\n";
+      cart.forEach(item => {
+        msg += `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})\n`;
+      });
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      msg += `\n*Total estimado:* ${formatCOP(total)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // --- FUNCIONES DE ADMINISTRACIÓN ---
+    function openAdminAuth() {
+      const pass = prompt("Ingresa la clave de administrador:");
+      if (pass === "admin123") {
+        renderAdminList();
+        document.getElementById("admin-modal").classList.add("open");
+      } else if (pass !== null) {
+        alert("Clave incorrecta.");
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById("admin-modal").classList.remove("open");
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      const newProd = {
+        id: Date.now(),
+        name: document.getElementById("p-name").value.trim(),
+        price: Number(document.getElementById("p-price").value),
+        section: document.getElementById("p-section").value,
+        category: document.getElementById("p-category").value.trim(),
+        image: document.getElementById("p-image").value.trim()
+      };
+      products.push(newProd);
+      e.target.reset();
+      renderAdminList();
+      renderCategories();
+      renderCatalog();
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      renderAdminList();
+      renderCategories();
+      renderCatalog();
+    }
+
+    function renderAdminList() {
+      document.getElementById("admin-count").textContent = products.length;
+      const list = document.getElementById("admin-product-list");
+      list.innerHTML = products.map(p => `
+        <div class="admin-list-item">
+          <div>
+            <strong>${p.name}</strong> <span style="color:var(--muted);">(${p.section} - ${p.category})</span><br/>
+            <span>${formatCOP(p.price)} | <code>${p.image}</code></span>
+          </div>
+          <button onclick="deleteProduct(${p.id})" style="background:#ef4444; color:#fff; border:none; padding:0.3rem 0.6rem; border-radius:6px; cursor:pointer;">Eliminar</button>
+        </div>
+      `).join("");
+    }
+
+    function exportHTML() {
+      const dataScript = document.getElementById("catalog-data");
+      dataScript.textContent = "\n" + JSON.stringify(products, null, 2) + "\n  ";
+      const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    // Inicializar
+    renderCategories();
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
