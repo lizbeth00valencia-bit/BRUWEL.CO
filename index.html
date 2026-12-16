@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRUWEL | Productos Personalizados y Corporativos en Colombia</title>
+  <meta name="description" content="Tienda oficial de BRUWEL. Camisetas estampadas, mugs personalizados, mouse pads gamer, carnés PVC y dotación empresarial en La Dorada, Caldas y envíos a toda Colombia." />
+  <meta name="keywords" content="BRUWEL, sublimación, camisetas personalizadas, mugs personalizados, carnés PVC, dotación empresarial, La Dorada Caldas" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lizbeth00valencia-bit.github.io/BRUWEL.CO/" />
+  <meta property="og:title" content="BRUWEL | Personalización y Merchandising" />
+  <meta property="og:description" content="Explora nuestro catálogo y haz tu pedido directo por WhatsApp." />
+  <meta property="og:url" content="https://lizbeth00valencia-bit.github.io/BRUWEL.CO/" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #111827;
+      --accent: #16a34a;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .brand {
+      font-family: "Copperplate Gothic Bold", "Copperplate", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+
+    .nav-tabs { display: flex; gap: 0.5rem; }
+
+    .tab-btn {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cart-trigger {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Banner Carrusel */
+    .banner-wrapper {
+      max-width: 1200px;
+      margin: 1.2rem auto 0;
+      padding: 0 5%;
+      display: none;
+    }
+
+    .banner-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21 / 7;
+      min-height: 170px;
+      max-height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .banner-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    .banner-slide.active { opacity: 1; }
+    .banner-slide img { width: 100%; height: 100%; object-fit: cover; }
+
+    .banner-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .dot.active { background: #fff; width: 22px; border-radius: 999px; }
+
+    /* Filtros */
+    .controls {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .categories {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.3rem;
+    }
+
+    .cat-pill {
+      padding: 0.45rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      border-color: var(--primary);
+    }
+
+    /* Catálogo */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .badge-out {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(17, 24, 39, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.35rem;
+    }
+
+    .card-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .card-price { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin-top: auto; padding-top: 0.5rem; }
+
+    .add-btn {
+      margin-top: 0.7rem;
+      width: 100%;
+      padding: 0.65rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-btn:disabled {
+      background: #d1d5db;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+
+    /* Carrito */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      height: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 0.4rem; }
+    .qty-btn { width: 26px; height: 26px; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+    .wpp-btn {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">BRUWEL</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="setSection('BRUWEL', this)">BRUWEL</button>
+      <button class="tab-btn" onclick="setSection('BRUWEL Empresas', this)">BRUWEL Empresas</button>
+    </div>
+    <button class="cart-trigger" onclick="toggleCart(true)">
+      Carrito (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <section class="banner-wrapper" id="banner-section">
+    <div class="banner-container" id="banner-container"></div>
+  </section>
+
+  <section class="controls">
+    <input type="text" id="search" class="search-input" placeholder="Buscar producto o categoría..." oninput="renderCatalog()" />
+    <div class="categories" id="category-filters"></div>
+  </section>
+
+  <main class="catalog" id="catalog-grid">
+    <p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:3rem 0;">Cargando catálogo...</p>
+  </main>
+
+  <footer>
+    BRUWEL &copy; 2026 - Personalización y Merchandising Corporativo | La Dorada, Caldas.
+  </footer>
+
+  <!-- Carrito Lateral -->
+  <div class="modal-backdrop" id="cart-modal" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Tu Pedido</h3>
+        <button class="close-btn" onclick="toggleCart(false)">&times;</button>
+      </div>
+      <div id="cart-items" style="flex:1; overflow-y:auto;"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem;">
+          <span>Total estimado:</span>
+          <span id="cart-total">$0</span>
+        </div>
+        <button class="wpp-btn" onclick="sendWhatsApp()">Enviar pedido a WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. PEGA AQUÍ EL ID DE TU GOOGLE SHEET Y TU NÚMERO DE WHATSAPP
+    const SHEET_ID = "PEGA_AQUI_EL_ID_DE_TU_GOOGLE_SHEET";
+    const WHATSAPP_NUMBER = "573000000000";
+
+    let products = [];
+    let banners = [];
+    let currentSection = "BRUWEL";
+    let currentCategory = "Todas";
+    let cart = [];
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    const formatCOP = (val) => "$" + Number(val || 0).toLocaleString("es-CO");
+
+    // Lector de hojas de Google Sheets en tiempo real
+    async function fetchSheet(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+      const res = await fetch(url);
+      const text = await res.text();
+      const json = JSON.parse(text.substring(47).slice(0, -2));
+      const cols = json.table.cols.map(c => (c.label || "").trim().toLowerCase());
+      return json.table.rows.map((r, idx) => {
+        const obj = { id: idx + 1 };
+        r.c.forEach((cell, i) => {
+          obj[cols[i]] = cell ? (cell.f || cell.v || "") : "";
+        });
+        return obj;
+      });
+    }
+
+    async function initStore() {
+      try {
+        const [rawProducts, rawBanners] = await Promise.all([
+          fetchSheet("Productos"),
+          fetchSheet("Banners")
+        ]);
+
+        products = rawProducts.filter(p => p.nombre && String(p.estado).toLowerCase() !== "inactivo").map(p => ({
+          id: p.id,
+          name: String(p.nombre).trim(),
+          price: Number(String(p.precio).replace(/[^0-9]/g, "")),
+          section: String(p.seccion || "BRUWEL").trim(),
+          category: String(p.categoria || "General").trim(),
+          image: String(p.imagen || "").trim(),
+          available: String(p.estado || "Activo").toLowerCase() !== "agotado"
+        }));
+
+        const today = new Date().toISOString().split("T")[0];
+        banners = rawBanners.filter(b => {
+          if (!b.imagen || String(b.estado).toLowerCase() !== "activo") return false;
+          if (b.inicio && String(b.inicio) > today) return false;
+          if (b.fin && String(b.fin) < today) return false;
+          return true;
+        });
+
+        renderBanners();
+        renderCategories();
+        renderCatalog();
+      } catch (err) {
+        document.getElementById("catalog-grid").innerHTML = `
+          <p style="color:#ef4444; grid-column:1/-1; text-align:center; padding:3rem 0;">
+            Verifica que el ID de Google Sheets esté correcto y que la hoja esté publicada en la web.
+          </p>`;
+      }
+    }
+
+    // --- BANNERS ---
+    function renderBanners() {
+      const wrapper = document.getElementById("banner-section");
+      const container = document.getElementById("banner-container");
+
+      if (banners.length === 0) {
+        wrapper.style.display = "none";
+        return;
+      }
+
+      wrapper.style.display = "block";
+      if (currentSlide >= banners.length) currentSlide = 0;
+
+      container.innerHTML = banners.map((b, idx) => `
+        <div class="banner-slide ${idx === currentSlide ? 'active' : ''}">
+          <img src="${b.imagen}" alt="Promoción BRUWEL" />
+        </div>
+      `).join("") + (banners.length > 1 ? `
+        <div class="banner-dots">
+          ${banners.map((_, idx) => `<span class="dot ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`).join("")}
+        </div>
+      ` : "");
+
+      clearInterval(slideTimer);
+      if (banners.length > 1) {
+        const secs = Number(banners[currentSlide].segundos) || 5;
+        slideTimer = setInterval(() => {
+          currentSlide = (currentSlide + 1) % banners.length;
+          renderBanners();
+        }, secs * 1000);
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      renderBanners();
+    }
+
+    // --- CATÁLOGO ---
+    function setSection(section, btn) {
+      currentSection = section;
+      currentCategory = "Todas";
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCategories();
+      renderCatalog();
+    }
+
+    function renderCategories() {
+      const sectionProducts = products.filter(p => p.section.toLowerCase() === currentSection.toLowerCase());
+      const cats = ["Todas", ...new Set(sectionProducts.map(p => p.category))];
+      document.getElementById("category-filters").innerHTML = cats.map(c => `
+        <button class="cat-pill ${c === currentCategory ? 'active' : ''}" onclick="setCategory('${c}')">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById("search").value.toLowerCase();
+      const grid = document.getElementById("catalog-grid");
+
+      const filtered = products.filter(p => {
+        const matchSec = p.section.toLowerCase() === currentSection.toLowerCase();
+        const matchCat = currentCategory === "Todas" || p.category === currentCategory;
+        const matchText = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchSec && matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:3rem 0;">No hay productos disponibles en esta vista.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="card-img-wrap">
+            ${!p.available ? '<span class="badge-out">Agotado</span>' : ''}
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/500x500/f8f9fa/6b7280?text=Sin+Imagen'" />
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${p.category}</span>
+            <h3 class="card-title">${p.name}</h3>
+            <div class="card-price">${formatCOP(p.price)}</div>
+            <button class="add-btn" ${!p.available ? 'disabled' : ''} onclick="addToCart(${p.id})">
+              ${p.available ? 'Agregar al pedido' : 'No disponible'}
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // --- CARRITO ---
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...prod, qty: 1 });
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = formatCOP(total);
+
+      const list = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:2rem;">Tu carrito está vacío.</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">${item.name}</div>
+            <div style="color:var(--muted); font-size:0.8rem;">${formatCOP(item.price)} c/u</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cart-modal").classList.toggle("open", open);
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) return alert("Agrega al menos un producto al pedido.");
+      let msg = "Hola BRUWEL, quiero hacer el siguiente pedido:\n\n";
+      cart.forEach(item => {
+        msg += `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})\n`;
+      });
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      msg += `\n*Total estimado:* ${formatCOP(total)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    initStore();
+    updateCartUI();
+  </script>
+</body>
+</html>
